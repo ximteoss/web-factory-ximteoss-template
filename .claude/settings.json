@@ -1,7 +1,7 @@
 {
-  "enabledMcpjsonServers": ["playwright", "context7", "shadcn"],
+  "enabledMcpjsonServers": ["playwright", "context7", "shadcn", "chrome-devtools"],
   "permissions": {
-    "allow": ["Bash(npm run build)", "Bash(npm run dev)", "Bash(npm run preview)", "Bash(npm run lint)", "Bash(npm audit)", "Bash(node .claude/skills/hallmark/scripts/:*)", "mcp__playwright", "mcp__context7", "mcp__shadcn"],
+    "allow": ["Bash(npm run build)", "Bash(npm run dev)", "Bash(npm run preview)", "Bash(npm run lint)", "Bash(npm audit)", "Bash(npx impeccable detect:*)", "mcp__playwright", "mcp__context7", "mcp__shadcn", "mcp__chrome-devtools"],
     "ask": ["Bash(git push:*)", "Bash(npx wrangler deploy:*)"],
     "deny": ["Read(./.env)", "Read(./.env.*)"]
   }

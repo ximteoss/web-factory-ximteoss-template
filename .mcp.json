@@ -22,6 +22,17 @@
         "mcp"
       ],
       "env": {}
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--isolated",
+        "--no-usage-statistics"
+      ],
+      "env": {}
     }
   }
 }
