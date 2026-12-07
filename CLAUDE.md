@@ -25,9 +25,11 @@ Run `/build-site <client brief>`. The phases always run **in order, one at a tim
 | 02 Copy | `02-copywriter` | briefing | `harness/copy-deck.md` |
 | 03 Design | `03-designer` | briefing, copy deck | `harness/design-options.md`, then `harness/design-spec.md` |
 | 04 Build | `04-architect` | spec, copy deck | `src/`, `public/` |
-| 05 QA | `05-qa-auditor` | everything | `harness/qa-report.md`, `harness/screenshots/` |
+| 05 Responsive | `05-responsive` | spec, built site | `src/` fixes, `harness/responsive-report.md` |
+| 06 Security | `06-security` | built site, dependencies | `src/`, `public/_headers`, `harness/security-report.md` |
+| 07 QA | `07-qa-auditor` | everything | `harness/qa-report.md`, `harness/screenshots/` |
 
-Hallmark requires two design reviews in fresh context: `04-architect` starts the read-only `hallmark-reviewer` subagent for the **hero review**, and `05-qa-auditor` starts it for the **finish review**. Each runs in the foreground, one at a time; no other agent may start subagents.
+Hallmark requires two design reviews in fresh context: `04-architect` starts the read-only `hallmark-reviewer` subagent for the **hero review**, and `07-qa-auditor` starts it for the **finish review**. Each runs in the foreground, one at a time; no other agent may start subagents.
 
 **The only pause is after phase 03's options:** the main session shows the dealt directions to the user and waits for their choice. Subagents cannot ask the user anything, so the main session owns that pause.
 
@@ -38,7 +40,8 @@ Hallmark requires two design reviews in fresh context: `04-architect` starts the
 3. **Images:** first the client's own photos (with their permission), then openly licensed libraries (Hallmark's photo library or banks with a clear licence). Never a generic photo that pretends to be the client's venue.
 4. **Research grounding:** inspect public URLs with the `playwright` MCP server. For sites behind a login (Instagram), use Claude in Chrome with the user's session, read-only, public client content only.
 5. **No Lorem ipsum.** Copy that is not a fact may be written in the brand's tone; facts follow rule 1.
-6. **Clean state:** replace the Vite boilerplate in `src/` completely; every import, type and asset must resolve.
+6. **No online ordering by default.** Booking is a call: the main call-to-action is a `tel:` link to the business, with the number visible. No cart, checkout, order, takeaway or delivery buttons. Online ordering is a paid extra, built only when the user explicitly asks for it.
+7. **Clean state:** replace the Vite boilerplate in `src/` completely; every import, type and asset must resolve.
 
 ## Language and i18n
 

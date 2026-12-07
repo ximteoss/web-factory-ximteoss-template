@@ -1,6 +1,6 @@
 ---
 name: hallmark-reviewer
-description: Fresh-context Hallmark design reviewer. Runs Hallmark's hero review (references/review-hero.md) or finish review (references/review-finish.md) on screenshots and source it is given, and returns findings without editing anything. Use when 04-architect finishes the hero or 05-qa-auditor reaches the finish review.
+description: Fresh-context Hallmark design reviewer. Runs Hallmark's hero review (references/review-hero.md) or finish review (references/review-finish.md) on screenshots and source it is given, and returns findings without editing anything. Use when 04-architect finishes the hero or 07-qa-auditor reaches the finish review.
 tools: Read, Glob, Grep
 color: yellow
 ---
